@@ -13,6 +13,12 @@ Formato:
 
 ---
 
+## 2026-11-30 — Video de dotación nuevo en "Problemas que resolvemos" (Sebastián con Claude Code)
+**Qué se hizo:** (rama `feat/video-dotacion-ia`) el video de prueba de TikTok se cambió por un video generado con IA para Fesapy (trabajadores con dotación reflectiva, bombero, soldador y enfermera con botiquín), comprimido a 0,96 MB sin audio, con un fotograma como poster.
+- **Verificado en Edge real** (390 y 1440 px): reproduce en pantalla, pausa al salir, botón y teclado, reducir movimiento, video bloqueado → poster, CLS 0, sin errores; inicio y las 10 páginas sin cambios.
+**Archivos:** `src/components/inicio/Problemas.tsx`, `public/video/dotacion.mp4` y `dotacion-poster.jpg` (se borró `prueba-bomberos.mp4`).
+**Pendientes / notas:** aparece el logo de WD-40 en dos escenas (ver DECISIONES).
+
 ## 2026-11-27 — Categorías Emergencias y Aseo (Sebastián con Claude Code)
 **Qué se hizo:** (rama `feat/categorias-aseo-emergencias`)
 1. Dos categorías nuevas: "Emergencias y control de derrames" y "Aseo y recolección de residuos" (aparecen en el inicio, en /productos, en los chips y en el formulario de cotización).
