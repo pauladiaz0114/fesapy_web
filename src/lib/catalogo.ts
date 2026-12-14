@@ -80,7 +80,7 @@ export const productos: Producto[] = [
     normas: "13688:2013/A1:2021 · D3775-03 · NTC 427, 481, 786, 1155, 1213",
     imagenes: [
       { archivo: "camisas-oxford.webp", alt: "Camisa Oxford blanca de manga larga, con cuello y pechera con botones" },
-      { archivo: "camisas-oxford-2.webp", alt: "Camisa de manga larga azul claro, vista de frente", referencia: true },
+      { archivo: "camisa-blanca-dama-frente-y-espalda.webp", alt: "Camisa blanca de manga larga para dama, vista de frente y de espalda", referencia: true },
     ],
   },
   {
@@ -110,7 +110,7 @@ export const productos: Producto[] = [
     normas: "4045:2019, 4048 · D4704 · NTC 1042:1998, 1077:1998",
     imagenes: [
       { archivo: "camisa-tipo-polo.webp", alt: "Camisa tipo polo azul con cuello y pechera de botones" },
-      { archivo: "camisa-tipo-polo-2.webp", alt: "Camiseta tipo polo azul claro de manga corta, vista de frente", referencia: true },
+      { archivo: "camisa-tipo-polo-blanca-y-negra.webp", alt: "Camisas tipo polo blancas y negras, para dama y para caballero, de frente y de espalda", referencia: true },
     ],
   },
   {
@@ -138,7 +138,7 @@ export const productos: Producto[] = [
     normas: "13688:2013/A1:2021 · D1424, D2261, D1776, D737 · NTC 2260",
     imagenes: [
       { archivo: "camisa-en-jean.webp", alt: "Camisa en jean azul de manga larga con bolsillos frontales" },
-      { archivo: "camisa-en-jean-2.webp", alt: "Camisa en jean azul de manga larga con dos bolsillos, vista de frente", referencia: true },
+      { archivo: "camisa-en-jean-frente-y-espalda.webp", alt: "Camisas en jean azul oscuro, para dama y para caballero, de frente y de espalda", referencia: true },
     ],
   },
   {
@@ -166,7 +166,7 @@ export const productos: Producto[] = [
     normas: "13688:2013/A1:2021 · D1424, D2261, D1776, D737 · NTC 2260",
     imagenes: [
       { archivo: "chaqueta-en-jean.webp", alt: "Chaqueta en jean azul oscuro con botones metálicos y bolsillos en el pecho" },
-      { archivo: "chaqueta-en-jean-2.webp", alt: "Chaqueta en jean azul con botones y bolsillos, vista de frente", referencia: true },
+      { archivo: "chaqueta-en-jean-frente-y-espalda.webp", alt: "Chaquetas en jean azul oscuro, para dama y para caballero, de frente y de espalda", referencia: true },
     ],
   },
   {
@@ -649,6 +649,8 @@ export const productos: Producto[] = [
       { archivo: "trajes-impermeables-y-tyvek.webp", alt: "Impermeable largo tipo abrigo de color negro, con capucha" },
       { archivo: "trajes-impermeables-y-tyvek-2.webp", alt: "Impermeable amarillo de dos piezas, chaqueta con capucha y pantalón" },
       { archivo: "trajes-impermeables-y-tyvek-3.webp", alt: "Overol blanco Tyvek con capucha" },
+      { archivo: "impermeable-largo-amarillo.webp", alt: "Impermeable largo amarillo con capucha, visto de frente, de lado y de espalda", referencia: true },
+      { archivo: "impermeable-amarillo-con-peto.webp", alt: "Impermeable amarillo de chaqueta y pantalón con peto y tirantes negros, en tres vistas", referencia: true },
     ],
   },
 
@@ -903,6 +905,7 @@ export const productos: Producto[] = [
     modelos: [],
     imagenes: [
       { archivo: "botiquin-maletin-rojo-reflectivo.webp", alt: "Botiquín tipo maletín rojo con cruz blanca, la palabra BOTIQUÍN y cinta reflectiva", referencia: true },
+      { archivo: "botiquin-elementos-de-ejemplo.webp", alt: "Ejemplo de elementos de primeros auxilios junto a un botiquín rojo: gasas, vendas, algodón, guantes, suero, alcohol, tijeras y termómetro", referencia: true },
     ],
   },
 
@@ -1029,6 +1032,7 @@ export const productos: Producto[] = [
     ],
     imagenes: [
       { archivo: "senales-evacuacion-primeros-auxilios.webp", alt: "Cuatro señales verdes: Primeros auxilios, Camilla de emergencia, Punto de encuentro y Salida de emergencia", referencia: true },
+      { archivo: "avisos-evacuacion-y-primeros-auxilios.webp", alt: "Avisos verdes: Salida, Ruta de evacuación, Punto de encuentro y Primeros auxilios", referencia: true },
     ],
   },
   {
@@ -1045,6 +1049,7 @@ export const productos: Producto[] = [
     ],
     imagenes: [
       { archivo: "senales-contra-incendios.webp", alt: "Dos señales rojas: Extintor y Gabinete contra incendios", referencia: true },
+      { archivo: "avisos-contra-incendios.webp", alt: "Cuatro avisos rojos: Extintor, Gabinete de incendios, Alarma contra incendios y Herramientas contra incendios", referencia: true },
     ],
   },
   {
@@ -1061,6 +1066,7 @@ export const productos: Producto[] = [
     ],
     imagenes: [
       { archivo: "senales-de-advertencia.webp", alt: "Dos señales amarillas: Riesgo eléctrico y Peligro resbalones", referencia: true },
+      { archivo: "avisos-de-peligro.webp", alt: "Cuatro avisos amarillos de peligro: riesgo eléctrico, superficie caliente, caídas y sustancias tóxicas", referencia: true },
     ],
   },
   // ───────────── Stickers y personalización ─────────────
