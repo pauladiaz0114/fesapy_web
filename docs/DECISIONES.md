@@ -298,3 +298,6 @@ Por pedido de Sebastián, para ver cómo queda en producción, el panel izquierd
 ## 2026-11-30 · Video de dotación generado con IA
 El video de prueba de TikTok (marca de agua y logos MSA, sin permiso) se reemplazó por `public/video/dotacion.mp4`: un video generado con IA para Fesapy (Higgsfield), 8 s, 720 × 1280, H.264 sin audio, `+faststart`, 0,96 MB. Poster: un fotograma del mismo video (`dotacion-poster.jpg`). Sigue con la etiqueta "Video de referencia" porque no es una grabación real de Fesapy. Esto resuelve el riesgo anotado el 2026-11-27.
 **A tener en cuenta:** en dos escenas aparece una lata con el logo de WD-40 (marca que Fesapy distribuye), dibujada por la IA. Si se prefiere no mostrar logos de marcas, se difumina esa zona.
+
+## 2026-12-14 · Qué fotos nuevas se publican
+Solo se publican fotos con textos correctos y sin dudas de permiso, y todas con "Imagen de referencia". Quedan por fuera, hasta que Fesapy confirme: las de personas (licencia y consentimiento desconocidos), las de botas Westland (material de marca: hace falta autorización) y los productos que no se sabe si vende. No se publica la hoja de botiquín con rótulos cambiados.

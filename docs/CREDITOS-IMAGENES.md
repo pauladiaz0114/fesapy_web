@@ -70,6 +70,18 @@ Hojas `hoja-stickers.png` y `hoja-lubricantes.png` (ilustraciones de referencia 
 | `stickers-logo-empresa.webp`, `stickers-para-cascos.webp`, `logo-bordado-dotacion.webp`, `logo-estampado-camisetas.webp` | Stickers y personalización |
 | `lubricante-multiusos-aerosol.webp`, `aerosol-mantenimiento-tapa-negra.webp`, `grasa-en-pote.webp`, `aceite-en-garrafa.webp` | Lubricantes y mantenimiento |
 
+### Fotos del 2026-12-14
+Entregadas por Sebastián (archivos de WhatsApp). **Origen por confirmar:** por su tamaño (1536 × 1024) y su aspecto parecen generadas con IA, así que todas van como "Imagen de referencia". Sin metadatos, en cuadrado con fondo blanco, WebP calidad 82, sin agrandar.
+
+| Archivo | Producto |
+|---|---|
+| `camisa-blanca-dama-frente-y-espalda.webp`, `camisa-tipo-polo-blanca-y-negra.webp`, `camisa-en-jean-frente-y-espalda.webp`, `chaqueta-en-jean-frente-y-espalda.webp` | Reemplazan la segunda foto de cada prenda |
+| `impermeable-largo-amarillo.webp`, `impermeable-amarillo-con-peto.webp` | Trajes: impermeables y overol Tyvek |
+| `botiquin-elementos-de-ejemplo.webp` | Botiquín tipo maletín rojo con reflectivo |
+| `avisos-evacuacion-y-primeros-auxilios.webp`, `avisos-de-peligro.webp`, `avisos-contra-incendios.webp` | Fichas de señales (segunda foto) |
+
+`camisas-oxford-2`, `camisa-tipo-polo-2`, `camisa-en-jean-2` y `chaqueta-en-jean-2` ya no se usan (siguen en el repositorio).
+
 ### Portadas de categorías sin productos (2026-11-27)
 Fotos de [Pexels](https://www.pexels.com/license/) (uso gratuito, también comercial en sitios web; no exige atribución, pero se registra). Recortadas a 4:3 (800 × 600, WebP calidad 80, sin metadatos). Para no cortar el producto se completó el fondo repitiendo el borde de la misma foto (pared, piso o ladrillo). Sin marcas legibles.
 

@@ -13,6 +13,16 @@ Formato:
 
 ---
 
+## 2026-12-14 — Fotos nuevas en el catálogo (Sebastián con Claude Code)
+**Qué se hizo:** (rama `feat/fotos-productos-diciembre`) de 24 fotos recibidas se usaron 7 (10 archivos WebP): reemplazo de la segunda foto de Camisas Oxford, Polo, Camisa en jean y Chaqueta en jean; fotos extra en Trajes impermeables, Botiquín rojo con reflectivo y las tres fichas de señales. Todas conservan "Imagen de referencia".
+**Archivos:** `src/lib/catalogo.ts`, `public/catalogo/` (+10 WebP), `docs/`.
+**Conceptos aprendidos:** *revisar antes de publicar:* una imagen generada con IA puede traer rótulos equivocados (un frasco de alcohol llamado "toalla higiénica"); hay que leer cada texto.
+**Pendientes / notas:**
+- No se usaron (falta respuesta o permiso): fotos de personas para el carrusel (01, 02), botas Westland (15–21) y productos nuevos (cintas reflectivas, canecas, topes y barreras, botas de caucho, camiseta manga larga, camisa con reflectivos). El carrusel no cambió.
+- Descartadas: 03 (documento y caras), 04 (parece vista previa de banco de imágenes), 23 (rótulos cambiados). La 07 no se sabe qué producto es.
+- Quedan sin uso, sin borrar: `camisas-oxford-2.webp`, `camisa-tipo-polo-2.webp`, `camisa-en-jean-2.webp`, `chaqueta-en-jean-2.webp`.
+- Las fotos originales y el script de recorte (`fotos_diciembre.py`) están en `_fuentes/`.
+
 ## 2026-11-30 — Video de dotación nuevo en "Problemas que resolvemos" (Sebastián con Claude Code)
 **Qué se hizo:** (rama `feat/video-dotacion-ia`) el video de prueba de TikTok se cambió por un video generado con IA para Fesapy (trabajadores con dotación reflectiva, bombero, soldador y enfermera con botiquín), comprimido a 0,96 MB sin audio, con un fotograma como poster.
 - **Verificado en Edge real** (390 y 1440 px): reproduce en pantalla, pausa al salir, botón y teclado, reducir movimiento, video bloqueado → poster, CLS 0, sin errores; inicio y las 10 páginas sin cambios.
