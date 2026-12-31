@@ -35,22 +35,22 @@ export default function Personalizacion() {
         </p>
       </EncabezadoPagina>
 
-      <section aria-labelledby="titulo-pasos" className="bg-negro px-4 py-14 sm:py-16">
+      <section aria-labelledby="titulo-pasos" className="bg-fondo px-4 py-14 sm:py-16">
         <div className="mx-auto max-w-6xl">
           <h2
             id="titulo-pasos"
-            className="font-titulo text-3xl font-bold uppercase text-blanco sm:text-4xl"
+            className="font-titulo text-3xl font-bold uppercase text-texto sm:text-4xl"
           >
             Cómo pedirlo
           </h2>
           <ol className="mt-10 grid gap-6 md:grid-cols-3">
             {pasos.map(({ titulo, texto }, i) => (
-              <li key={titulo} className="rounded border-t-4 border-dorado bg-carbon p-6">
-                <span className="font-titulo text-4xl font-bold text-blanco">{i + 1}</span>
-                <h3 className="mt-2 font-titulo text-xl font-bold uppercase text-blanco">
+              <li key={titulo} className="rounded border-t-4 border-dorado bg-superficie p-6">
+                <span className="font-titulo text-4xl font-bold text-texto">{i + 1}</span>
+                <h3 className="mt-2 font-titulo text-xl font-bold uppercase text-texto">
                   {titulo}
                 </h3>
-                <p className="mt-2 text-blanco/75">{texto}</p>
+                <p className="mt-2 text-texto/75">{texto}</p>
               </li>
             ))}
           </ol>

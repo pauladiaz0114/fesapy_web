@@ -70,6 +70,7 @@ src/
     menu.ts                   # enlaces del menú principal (encabezado y pie)
     resenas.ts                # reseñas reales y autorizadas (hoy vacía) y enlace a Google (TODO)
     catalogo.ts               # 50 productos: 30 transcritos del portafolio y 20 de imágenes de referencia (sin precios)
+    tema.ts                   # tema claro/oscuro: clave y script previo al pintado
     whatsapp.ts  correo.ts  mensajeCotizacion.ts   # enlaces wa.me y mailto: con encodeURIComponent
     sanitizar.ts              # limpieza de texto escrito por personas
     validaciones/             # esquemas Zod
@@ -80,16 +81,15 @@ docs/
 ```
 
 ## Diseño
-- Colores de marca: dorado (del logo) y negro. Tokens como variables CSS en `globals.css` (`@theme`):
-  - `--dorado: #E8B53E` (fondos, botones, acentos; sacado del logo)
-  - `--negro: #111111` (texto y fondos oscuros)
-  - `--crema: #F5F4F0` (fondos de sección claros)
-  - `--gris: #4A4A4A` (texto secundario y bordes)
-  - `--blanco: #FFFFFF`
-  - `--carbon: #1C1C1C` y `--carbon-claro: #2A2A2A` (tarjetas, franjas y marcos de imagen del tema oscuro del inicio)
-- **Todo el sitio es oscuro** (inicio desde 2026-11-16; el resto desde 2026-11-26): fondo negro (`body`), franjas y tarjetas en carbón, texto blanco (secundario `text-blanco/75`), títulos con palabras en dorado. Botones: `dorado` (principal) y `contornoClaro` (secundario); `negro` solo sobre fondo dorado. Las fotos de producto van en un marco claro (`bg-crema`). Campos del formulario en carbón; errores en `red-400` (el `red-700` no se lee sobre negro). Las variantes `negro`/`contorno` y los colores crema/gris quedan para piezas sobre fondos claros (marcos, franja dorada).
+- **Dos temas (2026-12-30): claro por defecto** (fondo blanco, texto oscuro) para todo visitante, sin importar el tema del sistema; **oscuro opcional** con el botón del encabezado (`BotonTema`), recordado en `localStorage` (`fesapy-tema`). El script de `src/lib/tema.ts` va en el `<head>` y lo aplica antes de pintar (sin parpadeo).
+- Tokens como variables CSS en `globals.css` (`:root` = claro, `:root[data-tema="oscuro"]`, y `@theme`):
+  - **De tema** (lo normal en componentes): `fondo`, `superficie` (tarjetas, franjas, campos), `superficie-alta`, `texto` (secundario `text-texto/75`), `acento` (texto, íconos e indicadores en dorado), `error`, `--sombra`, `marco-video`.
+  - **Fijos** (solo para piezas sobre fotos, sobre dorado o la burbuja): `dorado #E8B53E`, `negro #111111`, `blanco`, `crema #F5F4F0`, `gris #4A4A4A`.
+  - Claro: fondo blanco, superficie crema, acento `#8A6100` (5,5:1 sobre blanco, 5:1 sobre crema). Oscuro: fondo negro, superficie `#1C1C1C`, acento dorado de marca.
+- Botones: `dorado` (principal) y `contornoClaro` (secundario sobre el fondo del tema); `negro` y `contorno` solo sobre fondo dorado o claro. Las fotos de producto van en un marco claro (`bg-crema`) en los dos temas.
+- Todo cambio visual se revisa en **los dos temas**. No pongas colores sueltos en los componentes.
 - Fotos o videos que no son de Fesapy llevan la etiqueta `EtiquetaReferencia` ("Imagen de referencia" / "Video de referencia").
-- **Nunca** texto dorado sobre fondo blanco o crema (contraste insuficiente). Dorado siempre como fondo con texto negro, o como texto sobre fondo negro.
+- **Nunca** el dorado de marca como texto o ícono sobre fondo claro (contraste insuficiente): usa `acento`. Dorado de marca como fondo con texto negro, o como texto sobre fondo negro.
 - **Excepción: verde de WhatsApp** (`--whatsapp: #25D366`, hover `--whatsapp-oscuro: #1FB855`), **solo** en la burbuja flotante (logo blanco). El botón de WhatsApp del encabezado volvió al dorado (2026-11-13). El logo es `IconoWhatsApp` (Simple Icons, CC0). Ningún otro botón usa el verde.
 - Tipografía: **Barlow Condensed** (títulos, en mayúsculas, peso 700) + **Barlow** (texto). Cargar con `next/font/google`.
 - Estilo industrial, limpio, mucho contraste. Mobile first: la mayoría de clientes entrará desde el celular.

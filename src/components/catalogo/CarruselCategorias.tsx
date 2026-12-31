@@ -31,7 +31,7 @@ function Flecha({ lado }: { lado: "izquierda" | "derecha" }) {
 }
 
 const claseBotonFlecha =
-  "flex size-11 items-center justify-center rounded-full border-2 border-blanco text-blanco transition-colors duration-200 hover:bg-blanco hover:text-negro aria-disabled:border-blanco/30 aria-disabled:text-blanco/30 aria-disabled:hover:bg-transparent";
+  "flex size-11 items-center justify-center rounded-full border-2 border-texto text-texto transition-colors duration-200 hover:bg-texto hover:text-fondo aria-disabled:border-texto/30 aria-disabled:text-texto/30 aria-disabled:hover:bg-transparent";
 // Se usa aria-disabled y no "disabled": un botón "disabled" pierde el foco del teclado justo al
 // llegar a la última tarjeta. Con aria-disabled el foco se queda y el clic simplemente no hace nada.
 
@@ -88,7 +88,7 @@ export function CarruselCategorias({
       <div className="mt-2 flex items-center justify-between gap-3 md:hidden">
         {/* El lector de pantalla oye "Categoría 2 de 8" cada vez que cambia (al deslizar o con
             los botones); el texto visible "2 / 7" queda oculto para él (sería confuso). */}
-        <p className="text-sm font-bold text-blanco">
+        <p className="text-sm font-bold text-texto">
           <span aria-hidden="true">
             {actual + 1} / {total}
           </span>
@@ -100,8 +100,8 @@ export function CarruselCategorias({
           {Array.from({ length: total }, (_, i) => (
             <span
               key={i}
-              className={`block h-2 rounded-full border border-blanco transition-[width,background-color] duration-200 ${
-                i === actual ? "w-5 bg-blanco" : "w-2 bg-transparent"
+              className={`block h-2 rounded-full border border-texto transition-[width,background-color] duration-200 ${
+                i === actual ? "w-5 bg-texto" : "w-2 bg-transparent"
               }`}
             />
           ))}

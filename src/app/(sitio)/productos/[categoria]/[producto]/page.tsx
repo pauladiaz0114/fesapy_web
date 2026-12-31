@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function Seccion({ titulo, children }: { titulo: string; children: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="font-titulo text-2xl font-bold uppercase text-blanco">{titulo}</h2>
+      <h2 className="font-titulo text-2xl font-bold uppercase text-texto">{titulo}</h2>
       {children}
     </section>
   );
@@ -39,7 +39,7 @@ function Seccion({ titulo, children }: { titulo: string; children: React.ReactNo
 
 function Vinetas({ items }: { items: string[] }) {
   return (
-    <ul className="flex list-disc flex-col gap-2 pl-6 text-blanco/75 marker:text-dorado">
+    <ul className="flex list-disc flex-col gap-2 pl-6 text-texto/75 marker:text-acento">
       {items.map((t) => (
         <li key={t}>
           <ItemConTitulo texto={t} />
@@ -60,7 +60,7 @@ export default async function PaginaProducto({ params }: Props) {
 
   return (
     <>
-      <section className="bg-carbon px-4 pt-8 pb-10 sm:pt-10">
+      <section className="bg-superficie px-4 pt-8 pb-10 sm:pt-10">
         <div className="mx-auto flex max-w-6xl flex-col gap-4">
           <Migas
             items={[
@@ -70,30 +70,30 @@ export default async function PaginaProducto({ params }: Props) {
               { texto: producto.nombre },
             ]}
           />
-          <h1 className="border-l-4 border-dorado pl-4 font-titulo text-3xl font-bold uppercase leading-tight text-blanco sm:text-5xl">
+          <h1 className="border-l-4 border-dorado pl-4 font-titulo text-3xl font-bold uppercase leading-tight text-texto sm:text-5xl">
             {producto.nombre}
           </h1>
         </div>
       </section>
 
-      <section className="bg-negro px-4 py-10 sm:py-14">
+      <section className="bg-fondo px-4 py-10 sm:py-14">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2 lg:items-start">
           <GaleriaProducto nombre={producto.nombre} imagenes={producto.imagenes} />
 
           <div className="flex flex-col gap-6">
             {producto.descripcion.length > 0 ? (
-              <div className="flex flex-col gap-4 text-lg text-blanco/75">
+              <div className="flex flex-col gap-4 text-lg text-texto/75">
                 {producto.descripcion.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
               </div>
             ) : (
-              <p className="text-lg text-blanco/75">{producto.resumen}</p>
+              <p className="text-lg text-texto/75">{producto.resumen}</p>
             )}
 
             {producto.usos && (
               <Seccion titulo="Usos recomendados">
-                <p className="text-blanco/75">{producto.usos.intro}</p>
+                <p className="text-texto/75">{producto.usos.intro}</p>
                 <Vinetas items={producto.usos.items} />
               </Seccion>
             )}
@@ -111,7 +111,7 @@ export default async function PaginaProducto({ params }: Props) {
                 Ver más de {categoria.nombre}
               </BotonEnlace>
             </div>
-            <p className="text-sm text-blanco/75">
+            <p className="text-sm text-texto/75">
               No mostramos precios: cada empresa recibe su cotización por WhatsApp o por correo.
             </p>
           </div>
@@ -122,11 +122,11 @@ export default async function PaginaProducto({ params }: Props) {
             <Seccion titulo="Referencias del portafolio">
               <ul className="grid gap-4 md:grid-cols-2">
                 {producto.modelos.map((m) => (
-                  <li key={m.nombre} className="flex flex-col gap-3 rounded border-t-4 border-dorado bg-carbon p-5">
-                    <h3 className="font-titulo text-xl font-bold uppercase leading-tight text-blanco">
+                  <li key={m.nombre} className="flex flex-col gap-3 rounded border-t-4 border-dorado bg-superficie p-5">
+                    <h3 className="font-titulo text-xl font-bold uppercase leading-tight text-texto">
                       {m.nombre}
                     </h3>
-                    <p className="text-blanco/75">{m.descripcion}</p>
+                    <p className="text-texto/75">{m.descripcion}</p>
                     {m.caracteristicas && <Vinetas items={m.caracteristicas} />}
                   </li>
                 ))}
@@ -155,19 +155,19 @@ export default async function PaginaProducto({ params }: Props) {
 
           {producto.normas && (
             <Seccion titulo="Normas">
-              <p className="text-sm font-bold text-blanco">Normas indicadas en el portafolio de Fesapy</p>
-              <p className="text-blanco/75">{producto.normas}</p>
+              <p className="text-sm font-bold text-texto">Normas indicadas en el portafolio de Fesapy</p>
+              <p className="text-texto/75">{producto.normas}</p>
             </Seccion>
           )}
         </div>
       </section>
 
       {relacionados.length > 0 && (
-        <section aria-labelledby="titulo-relacionados" className="bg-carbon px-4 py-12 sm:py-16">
+        <section aria-labelledby="titulo-relacionados" className="bg-superficie px-4 py-12 sm:py-16">
           <Reveal escalonar className="mx-auto max-w-6xl">
             <h2
               id="titulo-relacionados"
-              className="font-titulo text-3xl font-bold uppercase text-blanco sm:text-4xl"
+              className="font-titulo text-3xl font-bold uppercase text-texto sm:text-4xl"
             >
               Productos relacionados
             </h2>
@@ -179,7 +179,7 @@ export default async function PaginaProducto({ params }: Props) {
             <p className="mt-6">
               <Link
                 href={`/productos/${categoria.slug}`}
-                className="inline-flex min-h-11 items-center font-bold text-blanco underline underline-offset-4 hover:text-dorado"
+                className="inline-flex min-h-11 items-center font-bold text-texto underline underline-offset-4 hover:text-acento"
               >
                 Ver todos los productos de {categoria.nombre}
               </Link>

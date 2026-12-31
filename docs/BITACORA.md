@@ -13,6 +13,15 @@ Formato:
 
 ---
 
+## 2026-12-30 — Modo claro, carrusel nuevo y sección sin título (Sebastián con Claude Code)
+**Qué se hizo:** (rama `feat/modo-claro`) tema claro por defecto con botón para el oscuro; carrusel con 2 fotos nuevas; se quitó el título "Problemas que resolvemos"; en celular angosto el botón "Cotizar" va sin ícono (bajo 400 px) y bajo 360 px el encabezado muestra solo el emblema.
+- **Verificado en Edge real:** 66 rutas (incluida la 404) × 375/768/1440 px × claro y oscuro (396 capturas), con contraste, desbordes, imágenes y consola; botón de tema, carrusel, menú, WhatsApp y los dos formularios. Encabezado también a 320, 360, 1024 y 1100 px. Lint, tipos, build y audit (nivel alto) sin errores.
+**Archivos:** `globals.css`, `layout.tsx`, `src/lib/tema.ts`, `BotonTema.tsx`, `Encabezado.tsx`, `Logo.tsx`, `HeroCarrusel.tsx`, `Problemas.tsx`, componentes y páginas (clases de color), `public/referencia/` (+2 WebP), `docs/`, `CLAUDE.md`.
+**Conceptos aprendidos:** *tokens de color:* el componente dice "color de texto", no "blanco"; así un tema nuevo se cambia en un solo archivo. *Parpadeo de tema:* se evita con un script mínimo que corre antes de pintar.
+**Pendientes / notas:**
+- Confirmar autorización de las 2 fotos del carrusel (hay personas reconocibles y un casco con el nombre de otra empresa).
+- Next.js 16.4.3 tiene avisos de seguridad moderados: actualizar en tarea aparte (PR #22 de Dependabot propone 16.4.5; el aviso pide 16.5.x).
+
 ## 2026-12-14 — Fotos nuevas en el catálogo (Sebastián con Claude Code)
 **Qué se hizo:** (rama `feat/fotos-productos-diciembre`) de 24 fotos recibidas se usaron 7 (10 archivos WebP): reemplazo de la segunda foto de Camisas Oxford, Polo, Camisa en jean y Chaqueta en jean; fotos extra en Trajes impermeables, Botiquín rojo con reflectivo y las tres fichas de señales. Todas conservan "Imagen de referencia".
 **Archivos:** `src/lib/catalogo.ts`, `public/catalogo/` (+10 WebP), `docs/`.

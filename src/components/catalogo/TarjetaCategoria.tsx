@@ -26,7 +26,7 @@ export function TarjetaCategoria({
   const dorado = indice % 2 === 0;
 
   return (
-    <li data-escalon className="group relative flex flex-col overflow-hidden rounded border border-blanco/10 bg-carbon transition-[transform,box-shadow,border-color] duration-200 ease-out motion-safe:hover:-translate-y-[3px] hover:border-dorado/60 hover:shadow-[0_10px_24px_rgba(0,0,0,0.5)]">
+    <li data-escalon className="group relative flex flex-col overflow-hidden rounded border border-texto/10 bg-superficie transition-[transform,box-shadow,border-color] duration-200 ease-out motion-safe:hover:-translate-y-[3px] hover:border-dorado/60 hover:shadow-[0_10px_24px_var(--sombra)]">
       <div className="relative aspect-[4/3] overflow-hidden bg-crema">
         {portada ? (
           <ImagenSuave
@@ -51,7 +51,7 @@ export function TarjetaCategoria({
           // TODO(contenido): foto de la categoría. Mientras tanto, bloque de color (el dorado va como fondo con texto negro).
           <div
             aria-hidden="true"
-            className={`flex h-full items-end p-4 ${dorado ? "bg-dorado text-negro" : "bg-carbon-claro text-blanco"}`}
+            className={`flex h-full items-end p-4 ${dorado ? "bg-dorado text-negro" : "bg-superficie-alta text-texto"}`}
           >
             <span className="font-titulo text-2xl font-bold uppercase leading-tight">
               Pídenos cotización
@@ -61,11 +61,11 @@ export function TarjetaCategoria({
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-4">
-        <h3 className="font-titulo text-xl font-bold uppercase leading-tight text-blanco">
+        <h3 className="font-titulo text-xl font-bold uppercase leading-tight text-texto">
           {categoria.nombre}
         </h3>
-        <p className="text-blanco/75">{categoria.descripcion}</p>
-        <p className="flex-1 text-sm font-bold text-blanco">
+        <p className="text-texto/75">{categoria.descripcion}</p>
+        <p className="flex-1 text-sm font-bold text-texto">
           {cantidad > 0
             ? `${cantidad} ${cantidad === 1 ? "producto" : "productos"} en el portafolio`
             : "Pídenos cotización de esta categoría"}

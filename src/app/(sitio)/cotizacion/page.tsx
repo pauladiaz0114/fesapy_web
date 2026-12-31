@@ -46,7 +46,7 @@ export default function Cotizacion({ searchParams }: { searchParams: ParametrosU
         </p>
       </EncabezadoPagina>
 
-      <section className="bg-negro px-4 py-12 sm:py-16">
+      <section className="bg-fondo px-4 py-12 sm:py-16">
         <div className="mx-auto max-w-3xl">
           {/* Mientras llega la parte que lee la dirección, se muestra el MISMO formulario vacío:
               mide lo mismo, así el pie de página no "salta" cuando aparece el definitivo (CLS 0). */}
@@ -57,11 +57,11 @@ export default function Cotizacion({ searchParams }: { searchParams: ParametrosU
           {/* Otros canales: correo, horario y redes (las sedes aún no tienen dirección publicada). */}
           <section
             aria-labelledby="titulo-otros-canales"
-            className="mt-12 rounded border-l-4 border-dorado bg-carbon p-6 text-blanco/75"
+            className="mt-12 rounded border-l-4 border-dorado bg-superficie p-6 text-texto/75"
           >
             <h2
               id="titulo-otros-canales"
-              className="font-titulo text-2xl font-bold uppercase text-blanco"
+              className="font-titulo text-2xl font-bold uppercase text-texto"
             >
               ¿Prefieres escribirnos directo?
             </h2>
@@ -69,7 +69,7 @@ export default function Cotizacion({ searchParams }: { searchParams: ParametrosU
               Correo:{" "}
               <a
                 href={`mailto:${contacto.correo}`}
-                className="font-bold text-blanco underline underline-offset-4 hover:text-dorado"
+                className="font-bold text-texto underline underline-offset-4 hover:text-acento"
               >
                 {contacto.correo}
               </a>
@@ -77,7 +77,7 @@ export default function Cotizacion({ searchParams }: { searchParams: ParametrosU
             <p className="mt-1">Horario de atención: {contacto.horario}</p>
             <RedesSociales
               claseLista="mt-2"
-              claseEnlace="font-bold text-blanco hover:text-dorado"
+              claseEnlace="font-bold text-texto hover:text-acento"
             />
           </section>
         </div>

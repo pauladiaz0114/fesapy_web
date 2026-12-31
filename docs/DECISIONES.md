@@ -301,3 +301,11 @@ El video de prueba de TikTok (marca de agua y logos MSA, sin permiso) se reempla
 
 ## 2026-12-14 · Qué fotos nuevas se publican
 Solo se publican fotos con textos correctos y sin dudas de permiso, y todas con "Imagen de referencia". Quedan por fuera, hasta que Fesapy confirme: las de personas (licencia y consentimiento desconocidos), las de botas Westland (material de marca: hace falta autorización) y los productos que no se sabe si vende. No se publica la hoja de botiquín con rótulos cambiados.
+
+## 2026-12-30 · Tema claro por defecto y oscuro opcional
+**Qué:** el sitio pasa a claro (fondo blanco) para todo visitante; el oscuro anterior queda como opción con un botón en el encabezado. Reemplaza "Todo el sitio en tema oscuro" (2026-11-26).
+**Cómo:** colores de tema como variables CSS que cambian con `data-tema` en `<html>`; los componentes usan `fondo`, `superficie`, `texto`, `acento`, `error` (se quitaron `carbon` y `carbon-claro`). Sin librerías. La elección va en `localStorage` (no es dato personal ni sale del equipo). Un script fijo en el `<head>` (guía "preventing flash before hydration" de Next.js) evita el parpadeo; la CSP actual ya permite scripts en línea (si se endurece, este script necesitará hash o nonce).
+**Dorado:** como texto sobre claro no cumple contraste (1,9:1); se usa `#8A6100` (AA). El dorado de marca se mantiene en fondos, bordes y en el modo oscuro.
+**Descartado:** seguir el tema del sistema (se pidió claro siempre); cookie + lectura en el servidor (volvería dinámicas las páginas).
+**Carrusel:** dos fotos nuevas en lugar de las 8 de Pexels (las 8 siguen en el repo sin uso). Origen y autorización **por confirmar** (ver CREDITOS-IMAGENES); se publican por pedido de Sebastián con "Imagen de referencia".
+**Sección bajo el video:** sin el título "Problemas que resolvemos"; la lista (6 puntos) se mantiene.

@@ -21,13 +21,13 @@ export function Categorias({
 
   return (
     <>
-      <section aria-labelledby={id} className="bg-negro px-4 py-14 text-blanco sm:py-16">
+      <section aria-labelledby={id} className="bg-fondo px-4 py-14 text-texto sm:py-16">
         <Reveal escalonar className="mx-auto max-w-6xl">
           <h2 id={id} className="font-titulo text-3xl font-bold uppercase sm:text-5xl">
             {inicio && <>{inicio} </>}
-            <span className="text-dorado">{resaltado}</span>
+            <span className="text-acento">{resaltado}</span>
           </h2>
-          <p className="mt-2 max-w-2xl text-lg text-blanco/80">
+          <p className="mt-2 max-w-2xl text-lg text-texto/80">
             Elige una categoría para ver los productos de nuestro portafolio. No mostramos precios:
             cada empresa recibe su cotización.
           </p>

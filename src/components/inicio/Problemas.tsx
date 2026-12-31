@@ -10,11 +10,11 @@ import {
 import { Reveal } from "@/components/ui/Reveal";
 import { VideoReferencia } from "@/components/ui/VideoReferencia";
 
-// "Problemas que resolvemos": 6 puntos con ícono y SOLO título (sin párrafo ni subtítulo,
+// Sección bajo el video (sin título desde el 2026-12-30): 6 puntos con ícono y SOLO título (sin párrafo ni subtítulo,
 // 2026-11-12). Solo se dice lo confirmado en docs/BRIEF.md: un proveedor para todo, productos
 // con certificaciones/normas, personalización con logo, envíos nacionales.
-// Diseño oscuro (2026-11-16): panel dividido. A la izquierda, un video corto de referencia (con la
-// un fotograma del mismo video como poster); a la derecha, la lista sobre carbón con íconos dorados.
+// Panel dividido (2026-11-16). A la izquierda, un video corto de referencia (con la
+// un fotograma del mismo video como poster); a la derecha, la lista sobre la superficie del tema con íconos en color de acento.
 const problemas: { titulo: string; Icono: ComponentType<{ className?: string }> }[] = [
   { titulo: "Todo en un solo pedido", Icono: IconoPaquete },
   { titulo: "Productos certificados", Icono: IconoEscudo },
@@ -27,8 +27,8 @@ const problemas: { titulo: string; Icono: ComponentType<{ className?: string }> 
 export function Problemas() {
   return (
     <section
-      aria-labelledby="titulo-problemas"
-      className="grid bg-carbon text-blanco lg:grid-cols-2"
+      aria-label="Ventajas de pedir con Fesapy"
+      className="grid bg-superficie text-texto lg:grid-cols-2"
     >
       {/* Video de dotación (2026-11-30): generado con IA para Fesapy (trabajadores con dotación
           reflectiva, bombero, soldador y botiquín). Lleva "Video de referencia" porque no es una
@@ -44,22 +44,17 @@ export function Problemas() {
         claseVideo="object-cover lg:object-contain"
       />
 
-      <Reveal escalonar className="px-4 py-12 sm:px-10 lg:px-14 lg:py-16">
-        <h2
-          id="titulo-problemas"
-          className="font-titulo text-3xl font-bold uppercase leading-tight sm:text-5xl"
-        >
-          Problemas que <span className="text-dorado">resolvemos</span>
-        </h2>
-        <ul className="mt-8 flex flex-col">
+      {/* Sin título, la lista va centrada en la altura del video para que no quede un hueco. */}
+      <Reveal escalonar className="flex flex-col justify-center px-4 py-6 sm:px-10 lg:px-14 lg:py-10">
+        <ul className="flex flex-col">
           {problemas.map(({ titulo, Icono }) => (
             <li
               key={titulo}
               data-escalon
-              className="flex items-center gap-4 border-b border-blanco/15 py-4"
+              className="flex items-center gap-4 border-b border-texto/15 py-4 last:border-b-0"
             >
-              <Icono className="size-7 shrink-0 text-dorado" />
-              <h3 className="font-titulo text-xl font-bold uppercase leading-tight">{titulo}</h3>
+              <Icono className="size-7 shrink-0 text-acento" />
+              <h2 className="font-titulo text-xl font-bold uppercase leading-tight">{titulo}</h2>
             </li>
           ))}
         </ul>

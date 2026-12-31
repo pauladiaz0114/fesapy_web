@@ -42,7 +42,7 @@ export function EnlacesMenu({
               {/* Subrayado dorado que crece de izquierda a derecha al pasar el mouse o enfocar
                   con el teclado; en la página actual queda completo. */}
               <span
-                className={`bg-[image:linear-gradient(var(--dorado),var(--dorado))] bg-[position:0_100%] bg-no-repeat pb-1 transition-[background-size] duration-200 ease-out group-hover:bg-[length:100%_2px] group-focus-visible:bg-[length:100%_2px] ${
+                className={`bg-[image:linear-gradient(var(--acento),var(--acento))] bg-[position:0_100%] bg-no-repeat pb-1 transition-[background-size] duration-200 ease-out group-hover:bg-[length:100%_2px] group-focus-visible:bg-[length:100%_2px] ${
                   actual ? "bg-[length:100%_2px]" : "bg-[length:0%_2px]"
                 }`}
               >

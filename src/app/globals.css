@@ -2,9 +2,13 @@
 
 /*
   Tokens de marca de Fesapy Distribuciones.
-  REGLA: el dorado NUNCA va como texto sobre fondo blanco o crema (no se lee).
-  El dorado va como fondo con texto negro, o como texto/ícono sobre fondo negro.
-  Contrastes (WCAG): negro sobre dorado ≈ 10:1 · gris sobre crema ≈ 8:1.
+  Dos temas (2026-12-30): CLARO por defecto y OSCURO opcional (<html data-tema="oscuro">).
+  - Colores FIJOS (dorado, negro, blanco…): no cambian; para piezas sobre fotos o sobre dorado.
+  - Colores DE TEMA (fondo, superficie, texto, acento, error): cambian con el tema.
+    Los componentes usan estos.
+  REGLA: el dorado de marca NUNCA va como texto sobre fondo claro (no se lee). Para texto,
+  íconos e indicadores se usa "acento": dorado oscuro en claro (5,5:1 sobre blanco, 5:1 sobre
+  crema) y dorado de marca en oscuro.
 */
 :root {
   /* Dorado sacado del logo (antes: --amarillo #ffd100). */
@@ -15,15 +19,38 @@
   /* Gris para textos secundarios y bordes. Sobre blanco o crema tiene contraste AA. */
   --gris: #4a4a4a;
   --blanco: #ffffff;
-  /* Carbón: fondos oscuros de tarjetas y franjas del diseño oscuro del inicio (2026-11-16).
-     Blanco sobre carbón ≈ 16:1 · dorado sobre carbón ≈ 8:1. */
-  --carbon: #1c1c1c;
-  --carbon-claro: #2a2a2a;
   /* EXCEPCIÓN a la paleta: verde oficial de WhatsApp, SOLO para los botones de WhatsApp
      (solo la burbuja flotante). Texto/ícono negro sobre verde ≈ 10:1;
      el blanco sobre este verde no llega al contraste mínimo para texto (≈ 2:1). */
   --whatsapp: #25d366;
   --whatsapp-oscuro: #1fb855;
+
+  /* Tema claro (por defecto, sin importar el tema del sistema). */
+  color-scheme: light;
+  --fondo: var(--blanco);
+  /* Tarjetas, franjas y campos. */
+  --superficie: var(--crema);
+  --superficie-alta: #e9e7e0;
+  --texto: var(--negro);
+  --acento: #8a6100;
+  --error: #b91c1c;
+  --sombra: rgba(0, 0, 0, 0.16);
+  /* Lo que queda a los lados del video vertical en escritorio. */
+  --marco-video: var(--superficie);
+}
+
+/* Tema oscuro: lo pone el botón del encabezado (y el script de layout.tsx antes de pintar). */
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --fondo: var(--negro);
+  /* Carbón: blanco ≈ 16:1 · dorado ≈ 8:1. */
+  --superficie: #1c1c1c;
+  --superficie-alta: #2a2a2a;
+  --texto: var(--blanco);
+  --acento: var(--dorado);
+  --error: #f87171;
+  --sombra: rgba(0, 0, 0, 0.5);
+  --marco-video: var(--negro);
 }
 
 /* Con @theme, Tailwind v4 crea las clases bg-dorado, text-negro, bg-crema, font-titulo, etc. */
@@ -33,8 +60,13 @@
   --color-crema: var(--crema);
   --color-gris: var(--gris);
   --color-blanco: var(--blanco);
-  --color-carbon: var(--carbon);
-  --color-carbon-claro: var(--carbon-claro);
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-superficie-alta: var(--superficie-alta);
+  --color-texto: var(--texto);
+  --color-acento: var(--acento);
+  --color-error: var(--error);
+  --color-marco-video: var(--marco-video);
   --color-whatsapp: var(--whatsapp);
   --color-whatsapp-oscuro: var(--whatsapp-oscuro);
   --font-sans: var(--font-barlow);
@@ -47,10 +79,11 @@ html {
   scrollbar-gutter: stable;
 }
 
-/* Todo el sitio es oscuro (2026-11-26). */
-body {
-  background: var(--negro);
-  color: var(--blanco);
+/* "html body" (y no solo "body"): la página 404 de Next.js trae su propio estilo de body que
+   sigue el tema del SISTEMA; con este selector manda siempre el tema elegido en el sitio. */
+html body {
+  background: var(--fondo);
+  color: var(--texto);
 }
 
 /*
@@ -58,6 +91,7 @@ body {
   hacer clic con el mouse. Es doble para que se vea en cualquier fondo:
   - por dentro, una franja NEGRA (box-shadow) que se ve sobre crema y blanco;
   - por fuera, una línea DORADA (outline) que se ve sobre negro.
+  Los colores son fijos a propósito: sirven en los dos temas.
   Va fuera de @layer a propósito: así gana a cualquier clase de Tailwind y TODOS los elementos
   tienen el mismo foco, sin repetir clases en cada componente.
 */

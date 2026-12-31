@@ -94,7 +94,7 @@ export function MenuMovil() {
         aria-expanded={abierto}
         aria-controls="menu-movil"
         aria-label={abierto ? "Cerrar el menú" : "Abrir el menú"}
-        className="flex size-11 items-center justify-center rounded text-blanco transition-colors duration-200 hover:text-dorado"
+        className="flex size-11 items-center justify-center rounded text-texto transition-colors duration-200 hover:text-acento"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -123,14 +123,14 @@ export function MenuMovil() {
       <div
         ref={panel}
         id="menu-movil"
-        className={`absolute inset-x-0 top-full border-b-4 border-dorado bg-negro px-4 pt-2 pb-4 shadow-[0_8px_20px_rgba(0,0,0,0.35)] transition-[opacity,translate,visibility] duration-200 ease-out ${
+        className={`absolute inset-x-0 top-full border-b-4 border-dorado bg-fondo px-4 pt-2 pb-4 shadow-[0_8px_20px_rgba(0,0,0,0.35)] transition-[opacity,translate,visibility] duration-200 ease-out ${
           abierto ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
         }`}
       >
         <nav aria-label="Principal">
           <EnlacesMenu
             claseLista="mx-auto flex max-w-6xl flex-col"
-            claseEnlace="flex min-h-12 items-center border-b border-blanco/15 font-titulo text-xl font-bold uppercase tracking-wide text-blanco"
+            claseEnlace="flex min-h-12 items-center border-b border-texto/15 font-titulo text-xl font-bold uppercase tracking-wide text-texto"
             alNavegar={() => cerrar()}
           />
         </nav>

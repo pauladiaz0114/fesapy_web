@@ -4,17 +4,11 @@ import type { StaticImageData } from "next/image";
 import { EtiquetaReferencia } from "@/components/ui/EtiquetaReferencia";
 import { ImagenSuave } from "@/components/ui/ImagenSuave";
 import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent } from "react";
-import botas from "../../../public/referencia/botas-seguridad.webp";
-import casco from "../../../public/referencia/casco-epp.webp";
-import dotacion from "../../../public/referencia/dotacion-reflectiva.webp";
-import guantes from "../../../public/referencia/guantes-trabajo.webp";
-import cascoChaleco from "../../../public/referencia/casco-chaleco.webp";
-import arnes from "../../../public/referencia/arnes-alturas.webp";
-import senalizacion from "../../../public/referencia/senalizacion-vial.webp";
-import chalecoObra from "../../../public/referencia/chaleco-obra.webp";
+import brigada from "../../../public/referencia/brigada-trajes-reflectivos.webp";
+import soldador from "../../../public/referencia/soldador-en-obra.webp";
 
 // Carrusel del hero: UNA imagen grande que cambia sola, sin librerías (React + CSS + APIs del navegador).
-// TODO(contenido): son fotos de REFERENCIA de Pexels (autores y licencia en
+// TODO(contenido): son fotos de REFERENCIA con origen y autorización POR CONFIRMAR (ver
 // docs/CREDITOS-IMAGENES.md). Reemplazar por fotos propias de Fesapy.
 //
 // Comportamiento:
@@ -31,17 +25,23 @@ import chalecoObra from "../../../public/referencia/chaleco-obra.webp";
 // - El lector de pantalla oye "Imagen 2 de 4: …" solo cuando la persona cambia la foto, nunca en
 //   el cambio automático (no interrumpe).
 
-type Foto = { src: StaticImageData; alt: string };
+// Las fotos son verticales y el marco es cuadrado: "posicion" (object-position) elige qué franja
+// se ve para no cortar cabezas ni el trabajo que se está haciendo.
+type Foto = { src: StaticImageData; alt: string; posicion: string };
 
 const fotos: Foto[] = [
-  { src: botas, alt: "Botas de seguridad negras sobre piso mojado" },
-  { src: casco, alt: "Casco, gafas de seguridad y tapabocas en un maniquí" },
-  { src: dotacion, alt: "Trabajadores con dotación reflectiva y botas de caucho" },
-  { src: guantes, alt: "Trabajador poniéndose guantes de carnaza" },
-  { src: cascoChaleco, alt: "Trabajador de espaldas con casco amarillo y chaleco reflectivo" },
-  { src: arnes, alt: "Trabajador con arnés y línea de vida sobre un techo" },
-  { src: senalizacion, alt: "Barril y cono de señalización vial junto a un letrero de precaución" },
-  { src: chalecoObra, alt: "Trabajador de espaldas con chaleco reflectivo naranja junto a un andamio" },
+  {
+    src: soldador,
+    alt: "Trabajador con casco amarillo, gafas, tapabocas, chaleco reflectivo y guantes soldando un perfil metálico, con un compañero detrás",
+    // Del casco a la soldadura.
+    posicion: "50% 37%",
+  },
+  {
+    src: brigada,
+    alt: "Brigada en fila con trajes naranja reflectivos, cascos amarillos y máscaras de respiración en una plataforma industrial",
+    // De los cascos a las botas.
+    posicion: "50% 100%",
+  },
 ];
 
 // Tiempo que se queda cada foto (pedido por Sebastián el 2026-11-12: 3 s).
@@ -195,7 +195,7 @@ export function HeroCarrusel() {
       </p>
 
       <div
-        className="relative aspect-square w-full touch-pan-y overflow-hidden rounded bg-carbon-claro select-none"
+        className="relative aspect-square w-full touch-pan-y overflow-hidden rounded bg-superficie-alta select-none"
         onPointerDown={alPresionar}
         onPointerUp={alSoltar}
         onPointerCancel={() => (inicioArrastre.current = null)}
@@ -227,6 +227,7 @@ export function HeroCarrusel() {
                 // en celular y tableta, el ancho de la pantalla menos los márgenes.
                 sizes="(min-width: 1024px) 548px, calc(100vw - 32px)"
                 className="object-cover"
+                style={{ objectPosition: foto.posicion }}
               />
             </div>
           );
@@ -254,7 +255,7 @@ export function HeroCarrusel() {
       </div>
 
       {/* Pausa y puntos. Botones de 44 px de alto; en celular los puntos miden 32 px de ancho
-          (8 puntos × 44 px no caben en 358 px) y desde sm vuelven a 44 × 44. El punto visible es más pequeño. */}
+          (para que quepan aunque haya muchas fotos) y desde sm miden 44 × 44. El punto visible es más pequeño. */}
       <div className="mt-1 flex items-center justify-center sm:gap-1">
         {!reducirMovimiento && (
           <button
@@ -265,7 +266,7 @@ export function HeroCarrusel() {
                 ? "Reanudar el cambio automático de imágenes"
                 : "Pausar el cambio automático de imágenes"
             }
-            className="flex size-11 items-center justify-center rounded text-blanco transition-colors duration-200 hover:bg-blanco/15"
+            className="flex size-11 items-center justify-center rounded text-texto transition-colors duration-200 hover:bg-texto/15"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -293,20 +294,20 @@ export function HeroCarrusel() {
                   los 3 s (barra de progreso). Los demás: anillos. Contraste alto sobre negro. */}
               <span
                 aria-hidden="true"
-                className={`relative block h-3 overflow-hidden rounded-full border-2 border-blanco transition-[width] duration-300 motion-reduce:transition-none ${
+                className={`relative block h-3 overflow-hidden rounded-full border-2 border-texto transition-[width] duration-300 motion-reduce:transition-none ${
                   activo ? "w-8" : "w-3"
                 }`}
               >
                 {activo &&
                   (reducirMovimiento ? (
                     // Sin movimiento: el punto activo simplemente está lleno.
-                    <span className="absolute inset-0 bg-blanco" />
+                    <span className="absolute inset-0 bg-texto" />
                   ) : (
                     <span
                       // key: al cambiar de foto la barra vuelve a empezar desde cero.
                       key={indice}
                       onAnimationEnd={alTerminarProgreso}
-                      className="progreso-carrusel absolute inset-0 origin-left bg-blanco"
+                      className="progreso-carrusel absolute inset-0 origin-left bg-texto"
                       style={{
                         animationDuration: `${INTERVALO_MS}ms`,
                         animationPlayState: automatico ? "running" : "paused",
