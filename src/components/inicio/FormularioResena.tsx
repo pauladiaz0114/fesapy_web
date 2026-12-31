@@ -27,8 +27,8 @@ const ORDEN: CampoResena[] = ["nombre", "empresa", "calificacion", "resena", "au
 const VACIO: ValoresResena = { nombre: "", empresa: "", calificacion: 0, resena: "", autoriza: false };
 
 const claseCampo = (hayError: boolean) =>
-  `min-h-11 w-full rounded border-2 bg-carbon px-3 py-2 text-blanco placeholder:text-blanco/50 transition-colors duration-200 ${
-    hayError ? "border-red-400" : "border-blanco/40 hover:border-blanco/80"
+  `min-h-11 w-full rounded border-2 bg-superficie px-3 py-2 text-texto placeholder:text-texto/60 transition-colors duration-200 ${
+    hayError ? "border-error" : "border-texto/50 hover:border-texto/80"
   }`;
 
 function Estrella({ llena }: { llena: boolean }) {
@@ -36,7 +36,7 @@ function Estrella({ llena }: { llena: boolean }) {
     <svg viewBox="0 0 24 24" aria-hidden="true" className="size-7">
       <path
         d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"
-        className={llena ? "fill-dorado stroke-dorado" : "fill-transparent stroke-blanco/60"}
+        className={llena ? "fill-acento stroke-acento" : "fill-transparent stroke-texto/60"}
         strokeWidth="1.5"
         strokeLinejoin="round"
       />
@@ -66,7 +66,7 @@ export function FormularioResena({ producto }: { producto?: string }) {
 
   const error = (campo: CampoResena) =>
     errores[campo] ? (
-      <p id={idError(campo)} className="text-sm font-bold text-red-400">
+      <p id={idError(campo)} className="text-sm font-bold text-error">
         {errores[campo]}
       </p>
     ) : null;
@@ -105,7 +105,7 @@ export function FormularioResena({ producto }: { producto?: string }) {
     <form noValidate onSubmit={(e) => e.preventDefault()} className="flex flex-col gap-5">
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="flex flex-col gap-1">
-          <label htmlFor={id("nombre")} className="font-bold text-blanco">
+          <label htmlFor={id("nombre")} className="font-bold text-texto">
             Nombre
           </label>
           <input
@@ -120,8 +120,8 @@ export function FormularioResena({ producto }: { producto?: string }) {
           {error("nombre")}
         </div>
         <div className="flex flex-col gap-1">
-          <label htmlFor={id("empresa")} className="font-bold text-blanco">
-            Empresa <span className="font-normal text-blanco/75">(opcional)</span>
+          <label htmlFor={id("empresa")} className="font-bold text-texto">
+            Empresa <span className="font-normal text-texto/75">(opcional)</span>
           </label>
           <input
             {...propsCampo("empresa")}
@@ -142,12 +142,12 @@ export function FormularioResena({ producto }: { producto?: string }) {
         className="flex flex-col gap-1"
         aria-describedby={errores.calificacion ? idError("calificacion") : undefined}
       >
-        <legend className="font-bold text-blanco">Calificación</legend>
+        <legend className="font-bold text-texto">Calificación</legend>
         <div className="flex gap-1">
           {[1, 2, 3, 4, 5].map((n) => (
             <label
               key={n}
-              className="flex size-11 cursor-pointer items-center justify-center rounded has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-dorado has-[:focus-visible]:outline-solid"
+              className="flex size-11 cursor-pointer items-center justify-center rounded has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-acento has-[:focus-visible]:outline-solid"
             >
               <input
                 id={`${id("calificacion")}-${n}`}
@@ -169,7 +169,7 @@ export function FormularioResena({ producto }: { producto?: string }) {
       </fieldset>
 
       <div className="flex flex-col gap-1">
-        <label htmlFor={id("resena")} className="font-bold text-blanco">
+        <label htmlFor={id("resena")} className="font-bold text-texto">
           Tu reseña
         </label>
         <textarea
@@ -191,12 +191,12 @@ export function FormularioResena({ producto }: { producto?: string }) {
             type="checkbox"
             checked={valores.autoriza}
             onChange={(e) => cambiar("autoriza", e.target.checked)}
-            className="mt-1 size-6 shrink-0 accent-dorado"
+            className="mt-1 size-6 shrink-0 accent-acento"
           />
-          <label htmlFor={id("autoriza")} className="text-blanco">
+          <label htmlFor={id("autoriza")} className="text-texto">
             Autorizo a Fesapy a publicar esta reseña con mi nombre y empresa en su sitio web, y el
             tratamiento de mis datos según la{" "}
-            <Link href="/politica-de-datos" className="font-bold underline underline-offset-4 hover:text-dorado">
+            <Link href="/politica-de-datos" className="font-bold underline underline-offset-4 hover:text-acento">
               política de datos
             </Link>
             .
@@ -225,7 +225,7 @@ export function FormularioResena({ producto }: { producto?: string }) {
         </button>
       </div>
       {/* Espacio reservado (min-h) para el aviso: aparece sin mover nada. */}
-      <p aria-live="polite" className="min-h-6 font-bold text-blanco">
+      <p aria-live="polite" className="min-h-6 font-bold text-texto">
         {aviso}
       </p>
     </form>

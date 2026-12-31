@@ -21,7 +21,7 @@ const presion = "motion-safe:active:scale-[0.98]";
 
 const variantes = {
   // Dorado con texto negro: para fondos negros o blancos.
-  dorado: "bg-dorado text-negro hover:bg-blanco",
+  dorado: "bg-dorado text-negro hover:bg-texto hover:text-fondo",
   // Negro con texto blanco: para fondos claros o dorados.
   negro: "bg-negro text-blanco hover:bg-gris",
   // Solo borde negro: botón secundario sobre fondos claros.
@@ -29,7 +29,7 @@ const variantes = {
     "border-2 border-negro bg-transparent text-negro hover:bg-negro hover:text-blanco",
   // Solo borde blanco: botón secundario sobre fondos negros o carbón.
   contornoClaro:
-    "border-2 border-blanco bg-transparent text-blanco hover:bg-blanco hover:text-negro",
+    "border-2 border-texto bg-transparent text-texto hover:bg-texto hover:text-fondo",
 } as const;
 
 export type VarianteBoton = keyof typeof variantes;

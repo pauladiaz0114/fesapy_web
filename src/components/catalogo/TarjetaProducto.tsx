@@ -9,7 +9,7 @@ import { rutaImagen, type Producto } from "@/lib/catalogo";
 export function TarjetaProducto({ producto }: { producto: Producto }) {
   const foto = producto.imagenes[0];
   return (
-    <li data-escalon className="group relative flex flex-col overflow-hidden rounded border border-blanco/10 bg-carbon transition-[transform,box-shadow,border-color] duration-200 ease-out motion-safe:hover:-translate-y-[3px] hover:border-dorado/60 hover:shadow-[0_10px_24px_rgba(0,0,0,0.5)]">
+    <li data-escalon className="group relative flex flex-col overflow-hidden rounded border border-texto/10 bg-superficie transition-[transform,box-shadow,border-color] duration-200 ease-out motion-safe:hover:-translate-y-[3px] hover:border-dorado/60 hover:shadow-[0_10px_24px_var(--sombra)]">
       {/* Marco claro: las fotos del portafolio tienen fondo transparente y se leen mejor así. */}
       <div className="relative aspect-[4/3] overflow-hidden bg-crema">
         {foto ? (
@@ -22,16 +22,16 @@ export function TarjetaProducto({ producto }: { producto: Producto }) {
           />
         ) : (
           // TODO(contenido): foto del producto.
-          <div className="flex h-full items-end bg-carbon-claro p-4 font-titulo text-2xl font-bold uppercase text-blanco">
+          <div className="flex h-full items-end bg-superficie-alta p-4 font-titulo text-2xl font-bold uppercase text-texto">
             {producto.nombre}
           </div>
         )}
       </div>
       <div className="flex flex-1 flex-col gap-3 p-4">
-        <h3 className="font-titulo text-xl font-bold uppercase leading-tight text-blanco">
+        <h3 className="font-titulo text-xl font-bold uppercase leading-tight text-texto">
           {producto.nombre}
         </h3>
-        <p className="flex-1 text-blanco/75">{producto.resumen}</p>
+        <p className="flex-1 text-texto/75">{producto.resumen}</p>
         <div className="flex flex-wrap gap-2">
           <Link
             href={`/productos/${producto.categoria}/${producto.slug}`}

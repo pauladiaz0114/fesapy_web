@@ -61,8 +61,8 @@ const idError = (campo: CampoCotizacion) => `cotizacion-${campo}-error`;
 const idAyuda = (campo: CampoCotizacion) => `cotizacion-${campo}-ayuda`;
 
 const claseCampo = (hayError: boolean) =>
-  `min-h-11 w-full rounded border-2 bg-carbon px-3 py-2 text-blanco placeholder:text-blanco/50 transition-colors duration-200 ${
-    hayError ? "border-red-400" : "border-blanco/40 hover:border-blanco/80"
+  `min-h-11 w-full rounded border-2 bg-superficie px-3 py-2 text-texto placeholder:text-texto/60 transition-colors duration-200 ${
+    hayError ? "border-error" : "border-texto/50 hover:border-texto/80"
   }`;
 
 function Campo({
@@ -83,17 +83,17 @@ function Campo({
 }) {
   return (
     <div className={`flex flex-col gap-1 ${ancho ? "md:col-span-2" : ""}`}>
-      <label htmlFor={idCampo(campo)} className="font-bold text-blanco">
+      <label htmlFor={idCampo(campo)} className="font-bold text-texto">
         {etiqueta}
       </label>
       {children}
       {ayuda && (
-        <p id={idAyuda(campo)} className="text-sm text-blanco/75">
+        <p id={idAyuda(campo)} className="text-sm text-texto/75">
           {ayuda}
         </p>
       )}
       {error && (
-        <p id={idError(campo)} className="text-sm font-bold text-red-400">
+        <p id={idError(campo)} className="text-sm font-bold text-error">
           {error}
         </p>
       )}
@@ -269,7 +269,7 @@ export function FormularioCotizacion({
       </p>
 
       {intentoEnviar && hayErrores && (
-        <p className="rounded border-l-4 border-red-400 bg-carbon p-4 font-bold text-blanco">
+        <p className="rounded border-l-4 border-error bg-superficie p-4 font-bold text-texto">
           Revisa los campos marcados en rojo.
         </p>
       )}
@@ -390,15 +390,15 @@ export function FormularioCotizacion({
               cambiar("acepta", marcada);
               if (errores.acepta) validarCampo("acepta", { ...valores, acepta: marcada });
             }}
-            className="mt-1 size-6 shrink-0 accent-dorado"
+            className="mt-1 size-6 shrink-0 accent-acento"
           />
-          <label htmlFor={idCampo("acepta")} className="text-blanco">
+          <label htmlFor={idCampo("acepta")} className="text-texto">
             Autorizo el tratamiento de mis datos según la{" "}
             <Link
               href="/politica-de-datos"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-bold underline underline-offset-4 hover:text-dorado"
+              className="font-bold underline underline-offset-4 hover:text-acento"
             >
               política de tratamiento de datos
             </Link>
@@ -406,7 +406,7 @@ export function FormularioCotizacion({
           </label>
         </div>
         {errores.acepta && (
-          <p id={idError("acepta")} className="text-sm font-bold text-red-400">
+          <p id={idError("acepta")} className="text-sm font-bold text-error">
             {errores.acepta}
           </p>
         )}
@@ -442,7 +442,7 @@ export function FormularioCotizacion({
       </div>
 
       {/* Dónde van los datos: se dice claro y a la vista. */}
-      <p className="text-sm text-blanco/75">
+      <p className="text-sm text-texto/75">
         Tus datos <strong>no se guardan en este sitio</strong>: se envían por el canal que
         elijas (WhatsApp o correo) y solo los recibe Fesapy.
       </p>
@@ -450,12 +450,12 @@ export function FormularioCotizacion({
       {canalAviso && (
         <div
           aria-hidden={!enviado}
-          className={`rounded border-l-4 border-dorado bg-carbon p-4 text-blanco transition-opacity duration-300 ease-out ${
+          className={`rounded border-l-4 border-dorado bg-superficie p-4 text-texto transition-opacity duration-300 ease-out ${
             enviado ? "opacity-100" : "opacity-0"
           }`}
         >
           <p className="font-bold">Muchas gracias por escribirnos, pronto nos comunicaremos contigo.</p>
-          <p className="mt-1 text-blanco/75">
+          <p className="mt-1 text-texto/75">
             {canalAviso === "whatsapp"
               ? "Recuerda tocar “enviar” en WhatsApp para que tu mensaje llegue."
               : `Recuerda enviar el correo desde tu programa de correo. Si no se abrió, escríbenos a ${contacto.correo}.`}

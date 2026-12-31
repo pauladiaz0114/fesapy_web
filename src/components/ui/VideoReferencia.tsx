@@ -72,7 +72,7 @@ export function VideoReferencia({
   }, [debeReproducir]);
 
   return (
-    <div className={`relative overflow-hidden bg-negro ${className}`}>
+    <div className={`relative overflow-hidden bg-marco-video ${className}`}>
       {fallo ? (
         // eslint-disable-next-line @next/next/no-img-element -- respaldo simple cuando el video no carga
         <img src={poster} alt={descripcion} className={`absolute inset-0 size-full ${claseVideo}`} />

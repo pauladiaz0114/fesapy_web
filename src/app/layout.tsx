@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Barlow, Barlow_Condensed } from "next/font/google";
+import { SCRIPT_TEMA } from "@/lib/tema";
 import "./globals.css";
 
 // Barlow no es una fuente variable: hay que indicar los grosores que usamos.
@@ -24,10 +25,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
+    // suppressHydrationWarning: el script del <head> puede agregar data-tema antes de que React
+    // tome la página; esa diferencia es esperada.
     <html
+      suppressHydrationWarning
       lang="es-CO"
       className={`${barlow.variable} ${barlowCondensed.variable} h-full antialiased`}
     >
+      <head>
+        {/* Debe ir en <head> y sin async: corre antes de pintar (sin parpadeo de tema). */}
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
+      </head>
       <body className="flex min-h-full flex-col font-sans">{children}</body>
     </html>
   );

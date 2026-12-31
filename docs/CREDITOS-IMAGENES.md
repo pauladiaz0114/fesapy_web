@@ -25,6 +25,16 @@ Licencia: [Pexels License](https://www.pexels.com/license/). Permite uso gratis,
 
 **Criterios de selección:** sin caras en primer plano y sin logos de marcas visibles. Se descartaron fotos con logos (una bota con la marca bordada y unos guantes con marca) y una con la cara de frente.
 
+### Carrusel del hero (2026-12-30)
+Entregadas por Sebastián (archivos de WhatsApp). **Origen, autor, licencia y consentimiento de las personas: por confirmar.** No parecen fotos de Fesapy (un casco lleva el nombre de otra empresa), así que llevan "Imagen de referencia". Convertidas a WebP (máximo 1100 px de ancho, sin metadatos).
+
+| Archivo | Qué muestra | Estado |
+|---|---|---|
+| `soldador-en-obra.webp` | Trabajador soldando un perfil metálico, con un compañero detrás | TODO(contenido): autorización |
+| `brigada-trajes-reflectivos.webp` | Brigada con trajes naranja, cascos y máscaras en una plataforma | TODO(contenido): autorización |
+
+Desde esta fecha el carrusel usa solo estas dos; las ocho de Pexels de la tabla anterior quedan sin uso.
+
 ## Marca (`public/marca/`)
 
 | Archivo | Origen |
